@@ -55,7 +55,7 @@ def predict(img):
     return model.predict(
         img,
         conf=confidence,
-        iou=0.35,        # 🔥 stronger duplicate removal
+        iou=0.35,      
         max_det=50,
         agnostic_nms=True
     )
@@ -88,8 +88,6 @@ if image is not None:
         annotated = results[0].plot()
         annotated = annotated[..., ::-1]
         st.image(annotated, use_container_width=True)
-
-    # ===== REMOVE DUPLICATES (IMPORTANT FIX) =====
     detections = []
     seen = []
 
@@ -118,8 +116,6 @@ if image is not None:
 
             cls_id = int(box.cls)
             conf = float(box.conf)
-
-            # filter weak detections
             if conf < confidence:
                 continue
 
